@@ -1,0 +1,14 @@
+{
+  "name": "storage-iscsi-alua-path-validator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-driven ALUA multipath state validator for iSCSI scenarios (pure simulation, no real storage)",
+  "main": "src/alua.js",
+  "scripts": {
+    "test": "node --test",
+    "run": "node src/cli.js scenarios/switchover.json"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

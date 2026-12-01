@@ -1,0 +1,24 @@
+{
+  "config": {
+    "implicitDelay": 5,
+    "explicitDelay": 12,
+    "retry": true,
+    "tpgs": [
+      { "id": "tpg1", "state": "active_optimized", "preferred": true },
+      { "id": "tpg2", "state": "active_non_optimized" }
+    ],
+    "paths": [
+      { "id": "path1", "tpg": "tpg1" },
+      { "id": "path2", "tpg": "tpg2" }
+    ]
+  },
+  "events": [
+    { "type": "io", "t": 1, "id": "io-0", "path": "path2" },
+    { "type": "io", "t": 1, "id": "io-1" },
+    { "type": "io", "t": 2, "id": "io-2", "duration": 20 },
+    { "type": "failover", "t": 10, "mode": "implicit", "from": "tpg1", "to": "tpg2" },
+    { "type": "tpgState", "t": 13, "tpg": "tpg1", "state": "active_optimized", "seq": 1 },
+    { "type": "io", "t": 16, "id": "io-3" },
+    { "type": "ioComplete", "t": 18, "id": "io-2", "path": "path1" }
+  ]
+}
